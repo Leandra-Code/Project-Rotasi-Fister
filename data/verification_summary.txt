@@ -1,0 +1,61 @@
+================================================================================
+VERIFICATION SUMMARY - 200 L ISO 15750-1 STEEL DRUM UNLOADING DYNAMICS
+================================================================================
+Drum & Ramp Parameters: r = 0.29 m, L = 3.0 m, g = 9.81 m/s^2, m_empty = 20.0 kg
+Friction Model: mu_k = 0.8 * mu_s
+
+[1] NUMERICAL (EULER-CROMER, dt = 0.001 s) VS ANALYTICAL COMPARISON
+--------------------------------------------------------------------------------
+Case: Pure Rolling (theta = 15 deg, k = 1.0, mu_s = 0.30) -> pure_rolling (theta_crit = 30.9638 deg) [PASS]
+  a       = 1.269507 m/s^2, alpha = 4.377612 rad/s^2, f = 25.3901 N
+  t_end   : num = 2.173492 s | ana = 2.173992 s | rel_err = 2.300e-04
+  v_end   : num = 2.759265 m/s | ana = 2.759899 m/s | rel_err = 2.300e-04
+  omega*r : num = 2.759265 m/s | ana = 2.759899 m/s | rel_err = 2.300e-04
+  phi_end : num = 10.344828 rad | ana = 10.344828 rad
+Case: Rolling + Slipping (theta = 35 deg, k = 1.0, mu_s = 0.30) -> slipping (theta_crit = 30.9638 deg) [PASS]
+  a       = 3.698173 m/s^2, alpha = 6.650385 rad/s^2, f = 38.5722 N
+  t_end   : num = 1.273244 s | ana = 1.273744 s | rel_err = 3.925e-04
+  v_end   : num = 4.708675 m/s | ana = 4.710524 m/s | rel_err = 3.925e-04
+  omega*r : num = 2.455592 m/s | ana = 2.456557 m/s | rel_err = 3.925e-04
+  phi_end : num = 5.394867 rad | ana = 5.394867 rad
+
+[2] MECHANICAL ENERGY BALANCE (AT x = L = 3.0 m, dt = 0.001 s)
+--------------------------------------------------------------------------------
+Case: Pure Rolling (15 deg) [PASS]
+  E0 (m*g*L*sin(theta))   = 152.340890 J
+  K_trans (0.5*m*v^2)     = 76.135412 J
+  K_rot (0.5*I*omega^2)   = 76.135412 J
+  E_loss (f_k*(L-r*phi))  = 0.000000 J
+  K_trans + K_rot + E_loss= 152.270824 J
+  Residual |E_chk - E0|   = 7.007e-02 J (rel = 4.599e-04)
+Case: Slipping (35 deg) [PASS]
+  E0 (m*g*L*sin(theta))   = 337.607090 J
+  K_trans (0.5*m*v^2)     = 221.716236 J
+  K_rot (0.5*I*omega^2)   = 60.299335 J
+  E_loss (f_k*(L-r*phi))  = 55.369994 J
+  K_trans + K_rot + E_loss= 337.385565 J
+  Residual |E_chk - E0|   = 2.215e-01 J (rel = 6.562e-04)
+
+[3] TIME-STEP CONVERGENCE TEST (theta = 15 deg, k = 1.0, mu_s = 0.30)
+--------------------------------------------------------------------------------
+Status: PASS (monotonic error reduction with dt)
+    dt (s)   v_num (m/s)   v_ana (m/s)      rel_err_v   energy_err_rel    order p
+    0.1000      2.696619      2.759899     2.2928e-02       4.5331e-02        ---
+    0.0500      2.728332      2.759899     1.1438e-02       2.2745e-02      1.003
+    0.0100      2.753556      2.759899     2.2982e-03       4.5912e-03      0.997
+    0.0050      2.756726      2.759899     1.1499e-03       2.2984e-03      0.999
+    0.0010      2.759265      2.759899     2.2999e-04       4.5993e-04      1.000
+
+[4] CRITICAL ANGLE theta_crit (deg) = arctan(mu_s * (1 + k) / k)
+--------------------------------------------------------------------------------
+  mu_s Surface                k=0.50     k=0.75     k=1.00  k_eff=0.531
+  0.20 licin/beroli          30.9638    25.0169    21.8014      29.9622
+  0.30 beton kering          41.9872    34.9920    30.9638      40.8502
+  0.45 karet anti-slip       53.4711    46.3972    41.9872      52.3687
+
+[5] COMPOSITE DRUM EXAMPLE (20 kg Steel Drum + 300 kg Dry Sand)
+--------------------------------------------------------------------------------
+  m_shell = 20.0 kg (k_shell = 1.00), m_sand = 300.0 kg (k_sand = 0.50)
+  m_total = 320.0 kg
+  k_eff   = (20*1.0 + 300*0.5) / 320 = 0.531250 (~0.531)
+================================================================================
