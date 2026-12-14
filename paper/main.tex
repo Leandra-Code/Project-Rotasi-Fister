@@ -1,4 +1,4 @@
-\documentclass[conference]{IEEEtran}
+\documentclass[journal,onecolumn]{IEEEtran}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -33,21 +33,9 @@
 
 \title{Transisi Rotasi dan Selip pada Drum Baja 200 L di Bidang Miring Bongkar Muat (\textit{Sloped Loading Ramps})}
 
-\author{
-\IEEEauthorblockN{Leandra Fawwaz}
-\IEEEauthorblockA{Departemen Teknik Instrumentasi\\
-Fakultas Vokasi, ITS\\
-Surabaya, Indonesia\\
-NRP: 2042261091\\
-leandrafawwaz@gmail.com}
-\and
-\IEEEauthorblockN{Ryanil Mahbubi}
-\IEEEauthorblockA{Departemen Teknik Instrumentasi\\
-Fakultas Vokasi, ITS\\
-Surabaya, Indonesia\\
-NRP: 2042261038\\
-ryanilmahbubi@gmail.com}
-}
+\author{Leandra~Fawwaz\thanks{Departemen Teknik Instrumentasi, Fakultas Vokasi, ITS, Surabaya, Indonesia, NRP: 2042261091, leandrafawwaz@gmail.com},~Ryanil~Mahbubi\thanks{Departemen Teknik Instrumentasi, Fakultas Vokasi, ITS, Surabaya, Indonesia, NRP: 2042261038, ryanilmahbubi@gmail.com}}
+
+\markboth{Laporan Mata Kuliah Fisika Terapan}{}
 
 \IEEEspecialpapernotice{Laporan Mata Kuliah Fisika Terapan -- Dibimbing oleh Ahmad Radhy, S.Si., M.Si.}
 
@@ -62,7 +50,7 @@ Euler-Cromer, drum baja ISO 15750-1, menggelinding murni (\textit{pure roll}), m
 \end{IEEEkeywords}
 
 \section{Pendahuluan}
-Fasilitas industri kerap memanfaatkan bidang miring bongkar muat (\textit{loading ramp}) sepanjang $L = 3.0\text{ m}$ untuk memindahkan drum baja standar berkapasitas 200 L (ISO 15750-1; jari-jari luar $r = 0.29\text{ m}$) \cite{iso15750}. Ketika muatan diturunkan dengan memanfaatkan gravitasi, timbul energi kinetik translasi sekaligus rotasi. Kecepatan yang berlebihan atau hilangnya daya cengkeram antara drum dan bidang miring dapat membahayakan pekerja yang berada di bagian dasar bidang. Saat sudut kemiringan bidang $\theta$ melampaui nilai kritis---yang ditentukan oleh koefisien gesekan statis bidang $\mu_s$ dan parameter inersia drum $k = I/(mr^2)$---gaya gesekan statis tidak lagi mampu mempertahankan syarat ideal ``tanpa selip'' (\textit{no-slip}) antara percepatan linear dan percepatan sudut ($a = \alpha r$). Akibatnya, drum beralih dari gerak menggelinding murni menjadi menggelinding disertai selip kinetis \cite{aghamohammadi2011}, \cite{schwerz2024}.
+\IEEEPARstart{F}{asilitas} industri kerap memanfaatkan bidang miring bongkar muat (\textit{loading ramp}) sepanjang $L = 3.0\text{ m}$ untuk memindahkan drum baja standar berkapasitas 200 L (ISO 15750-1; jari-jari luar $r = 0.29\text{ m}$) \cite{iso15750}. Ketika muatan diturunkan dengan memanfaatkan gravitasi, timbul energi kinetik translasi sekaligus rotasi. Kecepatan yang berlebihan atau hilangnya daya cengkeram antara drum dan bidang miring dapat membahayakan pekerja yang berada di bagian dasar bidang. Saat sudut kemiringan bidang $\theta$ melampaui nilai kritis---yang ditentukan oleh koefisien gesekan statis bidang $\mu_s$ dan parameter inersia drum $k = I/(mr^2)$---gaya gesekan statis tidak lagi mampu mempertahankan syarat ideal ``tanpa selip'' (\textit{no-slip}) antara percepatan linear dan percepatan sudut ($a = \alpha r$). Akibatnya, drum beralih dari gerak menggelinding murni menjadi menggelinding disertai selip kinetis \cite{aghamohammadi2011}, \cite{schwerz2024}.
 
 Persamaan analitik untuk menentukan sudut kritis selip beserta disipasi energi akibat gesekan telah dikembangkan pada studi terdahulu untuk silinder kaku di atas bidang miring \cite{aghamohammadi2011}, \cite{schwerz2024}. Agar temuan tersebut dapat diterjemahkan menjadi rekomendasi industri yang aplikatif, diperlukan evaluasi terhadap skenario pembebanan nyata (misalnya drum kosong versus drum berisi), jenis lantai gudang yang umum digunakan (seperti berminyak, beton kering, dan berlapis karet), validasi hasil secara numerik, serta perancangan metode sederhana untuk mendeteksi awal terjadinya selip pada pengujian skala laboratorium.
 
@@ -76,9 +64,9 @@ Laporan ini menjawab tiga permasalahan utama:
 \section{Model Fisika}
 Gambar~\ref{fig:fbd} menyajikan diagram benda bebas (\textit{free-body diagram}) bagi drum benda kaku (\textit{rigid body}) bermassa $m$, berjari-jari $r = 0.29\text{ m}$, dan memiliki momen inersia sentroidal $I = kmr^2$ yang bergerak menuruni bidang miring sepanjang $L = 3.0\text{ m}$ dengan sudut kemiringan $\theta$. Sumbu-$x$ diarahkan sejajar sepanjang bidang miring, sedangkan sumbu-$y$ tegak lurus terhadap permukaan bidang. Terdapat tiga gaya yang bekerja pada drum: gaya berat (gravitasi) $mg$ yang mengarah vertikal ke bawah dari pusat massa; gaya normal $N$ yang tegak lurus terhadap bidang miring di titik kontak; serta gaya gesek kontak $f$ yang menghambat kecenderungan selip (mengarah ke atas sepanjang bidang miring). Gaya gesek inilah yang menghasilkan torsi searah jarum jam pada drum sebesar $\tau = fr$.
 
-\begin{figure}[!t]
+\begin{figure}[!htbp]
 \centering
-\resizebox{0.92\columnwidth}{!}{%
+\resizebox{0.56\textwidth}{!}{%
 \begin{tikzpicture}[>=stealth, font=\small]
     % Bidang miring turun dari kiri ke kanan bersudut 24 derajat
     \def\ang{24}
@@ -184,9 +172,9 @@ v_{n+1} &= v_n + a\Delta t, & x_{n+1} &= x_n + v_{n+1}\Delta t, \label{eq:ec_tra
 \end{align}
 dengan $t_{n+1} = t_n + \Delta t$. Ketika $x_{n+1} \ge L$, interpolasi linear diterapkan untuk memperoleh nilai akurat $t_{\mathrm{end}}$, $v_{\mathrm{end}}$, $\omega_{\mathrm{end}}$, dan $\phi_{\mathrm{end}}$ tepat pada $x = L$. Di luar paket numerik utama, seluruh parameter fisis dan kondisi awal disimpan dalam sebuah \textit{dictionary} yang juga dapat dimodifikasi melalui opsi baris perintah (\textit{command line}).
 
-\begin{figure}[!t]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{fig4_convergence.pdf}
+\includegraphics[width=0.68\textwidth]{fig4_convergence.pdf}
 \caption{Galat relatif kecepatan akhir $|v_{\mathrm{num}} - v_{\mathrm{ana}}|/v_{\mathrm{ana}}$ terhadap langkah waktu $\Delta t$ untuk $\theta = 15^\circ$, $k = 1.0$, $\mu_s = 0.30$ ($p \approx 1.00$).}
 \label{fig:conv}
 \end{figure}
@@ -199,7 +187,7 @@ Tabel~\ref{tab:verifikasi} menyajikan perbandingan hasil perhitungan numerik ($\
 \subsection{Ketergantungan Langkah Waktu}
 Untuk menguji ketergantungan terhadap langkah waktu, simulasi kasus $15^\circ$ dijalankan dengan variasi $\Delta t = 0.1$, $0.05$, $0.01$, $0.005$, dan $0.001\text{ s}$. Sebagaimana ditunjukkan pada Gambar~\ref{fig:conv}, galat relatif kecepatan antara hasil numerik dan analitik menurun secara konsisten dari $2.2928 \times 10^{-2}$ (pada $\Delta t = 0.1000\text{ s}$, $v_{\mathrm{num}} = 2.696619\text{ m/s}$) hingga $2.2999 \times 10^{-4}$ (pada $\Delta t = 0.0010\text{ s}$, $v_{\mathrm{num}} = 2.759265\text{ m/s}$ dibandingkan $v_{\mathrm{ana}} = 2.759899\text{ m/s}$). Pada rentang langkah waktu yang sama, galat relatif energi menyusut dari $4.5331 \times 10^{-2}$ menjadi $4.5993 \times 10^{-4}$. Nilai eksponen konvergensi yang teramati ($p = \log(e_1/e_2)/\log(\Delta t_1/\Delta t_2)$ untuk pasangan langkah waktu berurutan) adalah $1.003$, $0.997$, $0.999$, dan $1.000$---sesuai dengan prediksi teoritis konvergensi orde pertama ($\propto \Delta t$) bagi integrasi numerik Euler-Cromer.
 
-\begin{table*}[!t]
+\begin{table}[!htbp]
 \centering
 \renewcommand{\arraystretch}{1.15}
 \caption{Verifikasi Kuantitatif Metode Euler-Cromer ($\Delta t = 0.001\text{ s}$) terhadap Kinematika Analitik dan Neraca Energi ($k = 1.00$, $\mu_s = 0.30$)}
@@ -221,7 +209,7 @@ Jumlah neraca energi $K_{\mathrm{trans}} + K_{\mathrm{rot}} + E_{\mathrm{loss}}\
 Residu relatif neraca energi $|E_{\mathrm{chk}} - E_0| / E_0$ & $4.599 \times 10^{-4}$ & $6.562 \times 10^{-4}$ \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \section{Studi Numerik}
 
@@ -233,9 +221,9 @@ Tiga rangkaian variasi parameter terkontrol dijalankan untuk memetakan perilaku 
     \item \textit{Gesekan permukaan:} Nilai $\mu_s$ divariasikan dengan langkah $0.02$ dari $0.10$ hingga $0.60$ untuk ketiga nilai $k$, dengan penandaan khusus pada permukaan baja berminyak ($\mu_s = 0.20$), beton kering ($\mu_s = 0.30$), dan alas karet ($\mu_s = 0.45$).
 \end{enumerate}
 
-\begin{figure}[!t]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{fig1_velocity_time.pdf}
+\includegraphics[width=0.68\textwidth]{fig1_velocity_time.pdf}
 \caption{Kecepatan translasi $v(t)$ dan kecepatan tepi $\omega(t)r$ untuk drum kosong ($k = 1.00$, $\mu_s = 0.30$, $\Delta t = 0.001\text{ s}$) pada $\theta = 15^\circ$ dan $\theta = 35^\circ$.}
 \label{fig:vel}
 \end{figure}
@@ -245,14 +233,14 @@ Gambar~\ref{fig:vel} memplot kecepatan translasi $v(t)$ dan kecepatan tepi drum 
 
 Sebagaimana terlihat pada Gambar~\ref{fig:acc} dan dirangkum dalam Tabel~\ref{tab:simulasi}, variasi nilai $k$ memengaruhi besarnya percepatan sekaligus titik awal terjadinya selip. Drum berisi material padat ($k = 0.50$) mengalami percepatan lebih besar dibandingkan drum kosong ($k = 1.00$)---yakni $2.2368\text{ m/s}^2$ berbanding $1.6776\text{ m/s}^2$ pada sudut $20^\circ$---karena porsi energi potensial yang terpakai untuk memutar drum lebih kecil. Pada titik $\theta_{\mathrm{crit}}$ (sebesar $30.96^\circ$ untuk $k = 1.00$; $34.99^\circ$ untuk $k = 0.75$; dan $41.99^\circ$ untuk $k = 0.50$), setiap kurva mengalami perubahan perilaku secara mendadak akibat turunnya gesekan statis menjadi gesekan kinetis.
 
-\begin{figure}[!t]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{fig2_accel_angle.pdf}
+\includegraphics[width=0.68\textwidth]{fig2_accel_angle.pdf}
 \caption{Percepatan translasi $a$ terhadap sudut kemiringan $\theta$ ($\mu_s = 0.30$, $\mu_k = 0.24$) untuk $k = 0.50$, $0.75$, dan $1.00$, dengan garis putus-putus menandai $\theta_{\mathrm{crit}}$.}
 \label{fig:acc}
 \end{figure}
 
-\begin{table*}[!t]
+\begin{table}[!htbp]
 \centering
 \renewcommand{\arraystretch}{1.15}
 \caption{Hasil Simulasi Kuantitatif pada Sudut Uji Terpilih ($\mu_s = 0.30$, $r = 0.29\text{ m}$, $L = 3.0\text{ m}$, $\Delta t = 0.001\text{ s}$)}
@@ -274,14 +262,14 @@ $35$ & $0.75$ & $3.6982$ & $1.2732$ & $4.7087$ & $11.2901$ & Selip \\
 $35$ & $1.00$ & $3.6982$ & $1.2732$ & $4.7087$ & $8.4676$ & Selip \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \subsection{Keselamatan dan Pedoman Keselamatan}
 Gambar~\ref{fig:crit} menampilkan nilai $\theta_{\mathrm{crit}}$ sebagai fungsi dari $\mu_s$ pada rentang $0.10$ hingga $0.60$. Wilayah di bawah masing-masing kurva merupakan zona aman menggelinding murni (\textit{Safe Pure Rolling Zone}), sedangkan wilayah di atasnya adalah zona bahaya selip (\textit{Slipping Hazard Zone}). Seiring meningkatnya nilai $k$, sudut kritis $\theta_{\mathrm{crit}}$ menurun. Oleh karena itu, drum kosong ($k = 1.00$) selalu mengalami selip paling awal, yakni pada sudut $21.80^\circ$ (baja berminyak, $\mu_s = 0.20$), $30.96^\circ$ (beton kering, $\mu_s = 0.30$), dan $41.99^\circ$ (karet antiselip, $\mu_s = 0.45$). Drum isi padat ($k = 0.50$) mampu mempertahankan gerak menggelinding murni hingga sudut $30.96^\circ$, $41.99^\circ$, dan $53.47^\circ$, sementara drum komposit berisi pasir ($k_{\mathrm{eff}} = 0.531$) mulai selip masing-masing pada $29.96^\circ$, $40.85^\circ$, dan $52.37^\circ$.
 
-\begin{figure}[!t]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{fig3_safety_map.pdf}
+\includegraphics[width=0.68\textwidth]{fig3_safety_map.pdf}
 \caption{Sudut kritis $\theta_{\mathrm{crit}}$ terhadap koefisien gesekan statis $\mu_s$ untuk $k = 0.50$, $0.75$, dan $1.00$, dengan penanda untuk permukaan berminyak ($\mu_s = 0.20$), beton kering ($\mu_s = 0.30$), dan alas karet ($\mu_s = 0.45$).}
 \label{fig:crit}
 \end{figure}
@@ -295,9 +283,9 @@ Pada praktiknya, permukaan lantai gudang tidak pernah rata sempurna dan getaran 
 
 \section{Perancangan Instrumentasi dan Validasi Eksperimental}
 
-\begin{figure}[!t]
+\begin{figure}[!htbp]
 \centering
-\resizebox{\columnwidth}{!}{%
+\resizebox{0.78\textwidth}{!}{%
 \begin{tikzpicture}[
     node distance=0.45cm and 0.65cm,
     block/.style={draw, rounded corners=2pt, thick, fill=blue!6, align=center, minimum height=0.85cm, minimum width=2.45cm, font=\footnotesize},
