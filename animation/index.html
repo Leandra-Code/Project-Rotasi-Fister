@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>200 L Steel Drum Dynamics — 15° Pure Rolling vs. 35° Slipping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="presentation-wrapper">
+    <section class="stage-16x9" id="stage">
+      <!-- WebGL Dual-Viewport Canvas -->
+      <canvas id="gl-canvas"></canvas>
+
+      <!-- Persistent Top 3-Zone Instrument Cluster (per style_guide.md) -->
+      <header class="top-hud">
+        <div class="hud-left-cluster">
+          <div class="speed-pill is-slow" id="speed-pill">4x SLOWER (0.25x)</div>
+          <div class="shot-pill" id="shot-pill">SHOT 1 · WIDE 3/4 ESTABLISHING</div>
+        </div>
+
+        <!-- Center: Hazard-Striped Title Banner -->
+        <div class="hazard-banner">
+          <div class="banner-inner">
+            <span class="step-badge" id="banner-badge">15° vs 35°</span>
+            <div class="banner-text">
+              <div class="banner-title" id="banner-title">200 L STEEL DRUM UNLOADING DYNAMICS</div>
+              <div class="banner-sub" id="banner-sub">
+                ISO 15750-1 (r = 0.29 m, L = 3.0 m, k = 1.00, μ<sub>s</sub> = 0.30, θ<sub>crit</sub> = 30.96°)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Semicircular Inclinometer Gauge + Physics Clock -->
+        <div class="hud-right-cluster">
+          <div class="inclinometer-box" title="Ramp Inclinometer (Green ≤ 30.96°, Red > 30.96°)">
+            <svg viewBox="0 0 110 62" class="inclinometer-svg" aria-label="Inclinometer">
+              <!-- Safe Arc 0..30.96 deg (mapped across 180..56 deg) -->
+              <path d="M 12 52 A 43 43 0 0 1 78.6 16.0" fill="none" stroke="#4BD680" stroke-width="7" />
+              <!-- Hazard Arc 30.96..45 deg (mapped across 56..0 deg) -->
+              <path d="M 78.6 16.0 A 43 43 0 0 1 98 52" fill="none" stroke="#E84A36" stroke-width="7" />
+              <!-- Critical threshold tick at 30.96 deg -->
+              <line x1="74" y1="22" x2="82" y2="11" stroke="#FBF7EA" stroke-width="2.5" />
+              <text x="78" y="9" fill="#FBF7EA" font-size="8" font-weight="700" text-anchor="middle">θc 31°</text>
+              <!-- 15 deg needle (cyan) -->
+              <line x1="55" y1="52" x2="33.5" y2="18.0" stroke="#3AC8DF" stroke-width="2.5" />
+              <!-- 35 deg needle (vermilion) -->
+              <line x1="55" y1="52" x2="90.0" y2="33.8" stroke="#E84A36" stroke-width="2.5" />
+              <circle cx="55" cy="52" r="4" fill="#FBF7EA" stroke="#121326" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="clock-box">
+            <div class="clock-label">SIM TIME</div>
+            <div class="clock-value" id="global-time">0.0000 s</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Split-Screen Center Divider -->
+      <div class="split-divider"></div>
+
+      <!-- Dual Viewport Overlays -->
+      <div class="viewports-overlay">
+        <!-- LEFT PANE: 15 deg Pure Rolling -->
+        <section class="pane-hud pane-left" id="pane-left">
+          <div class="pane-header">
+            <div class="regime-badge badge-safe" id="badge-15">
+              <span class="badge-dot"></span>
+              SAFE PURE ROLLING · θ = 15.0°
+            </div>
+            <div class="action-pop pop-grip" id="pop-15">GRIP! v = ωr</div>
+          </div>
+
+          <!-- 3D Projected Force Vector Tags (Scene 1) -->
+          <div class="force-tag tag-mg dyn-only" id="tag-15-mg">mg 196.2 N</div>
+          <div class="force-tag tag-n dyn-only" id="tag-15-n">N 189.5 N</div>
+          <div class="force-tag tag-f dyn-only" id="tag-15-f">f<sub>s</sub> 25.4 N</div>
+
+          <!-- 3D Projected Sensor Tags (Scene 2) -->
+          <div class="force-tag tag-sensor inst-only" id="tag-15-pg1">PG-1 (x=0)</div>
+          <div class="force-tag tag-inc inst-only" id="tag-15-inc">INC 15.0°</div>
+          <div class="force-tag tag-sensor inst-only" id="tag-15-pg2">PG-2 (x=3m)</div>
+          <div class="force-tag tag-ir inst-only" id="tag-15-tacho">IR TACHO</div>
+
+          <!-- Bottom Telemetry Card -->
+          <div class="telemetry-card">
+            <div class="telemetry-grid dyn-only">
+              <div class="metric">
+                <span class="m-lbl">TIME t</span>
+                <span class="m-val" id="val-15-t">0.0000 s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">TRANS v(t)</span>
+                <span class="m-val val-cyan" id="val-15-v">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">RIM ω(t)·r</span>
+                <span class="m-val val-amber" id="val-15-wr">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">SLIP |v - ωr|</span>
+                <span class="m-val val-safe" id="val-15-slip">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">HEAT E<sub>loss</sub></span>
+                <span class="m-val val-safe" id="val-15-eloss">0.00 J</span>
+              </div>
+            </div>
+
+            <div class="telemetry-grid inst-only">
+              <div class="metric">
+                <span class="m-lbl">PG TIMER Δt</span>
+                <span class="m-val" id="inst-15-t">0.0000 s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">v<sub>meas</sub> (PG)</span>
+                <span class="m-val val-cyan" id="inst-15-v">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">ω<sub>meas</sub>·r (IR)</span>
+                <span class="m-val val-amber" id="inst-15-wr">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">|v<sub>m</sub> - ω<sub>m</sub>r|</span>
+                <span class="m-val val-safe" id="inst-15-slip">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">SLIP CHECK</span>
+                <span class="m-val val-safe" id="inst-15-det">NO SLIP</span>
+              </div>
+            </div>
+
+            <div class="energy-strip dyn-only">
+              <span class="e-title" id="en-15-title">E<sub>0</sub> = 152.3 J</span>
+              <div class="e-bar">
+                <div class="e-seg seg-trans" id="bar-15-trans" style="width: 0%"></div>
+                <div class="e-seg seg-rot" id="bar-15-rot" style="width: 0%"></div>
+                <div class="e-seg seg-loss" id="bar-15-loss" style="width: 0%"></div>
+              </div>
+              <span class="e-legend" id="en-15-legend">K<sub>tr</sub> 0.0 J · K<sub>rot</sub> 0.0 J</span>
+            </div>
+
+            <div class="sensor-strip inst-only">
+              <span class="s-chip chip-ok" id="chip-15-inc">INC: 15.0°</span>
+              <span class="s-chip" id="chip-15-pg1">PG-1: ARMED</span>
+              <span class="s-chip" id="chip-15-pg2">PG-2: ARMED</span>
+              <span class="s-chip" id="chip-15-ir">IR TACHO: STANDBY</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT PANE: 35 deg Slipping -->
+        <section class="pane-hud pane-right" id="pane-right">
+          <div class="pane-header">
+            <div class="regime-badge badge-hazard" id="badge-35">
+              <span class="badge-dot"></span>
+              SLIPPING HAZARD · θ = 35.0°
+            </div>
+            <div class="action-pop pop-slip" id="pop-35">SLIP! v &gt; ωr</div>
+          </div>
+
+          <!-- 3D Projected Force Vector Tags (Scene 1) -->
+          <div class="force-tag tag-mg dyn-only" id="tag-35-mg">mg 196.2 N</div>
+          <div class="force-tag tag-n dyn-only" id="tag-35-n">N 160.7 N</div>
+          <div class="force-tag tag-f dyn-only" id="tag-35-f">f<sub>k</sub> 38.6 N</div>
+
+          <!-- 3D Projected Sensor Tags (Scene 2) -->
+          <div class="force-tag tag-sensor inst-only" id="tag-35-pg1">PG-1 (x=0)</div>
+          <div class="force-tag tag-inc inst-only" id="tag-35-inc">INC 35.0°</div>
+          <div class="force-tag tag-sensor inst-only" id="tag-35-pg2">PG-2 (x=3m)</div>
+          <div class="force-tag tag-ir inst-only" id="tag-35-tacho">IR TACHO</div>
+
+          <!-- Bottom Telemetry Card -->
+          <div class="telemetry-card card-hazard">
+            <div class="telemetry-grid dyn-only">
+              <div class="metric">
+                <span class="m-lbl">TIME t</span>
+                <span class="m-val" id="val-35-t">0.0000 s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">TRANS v(t)</span>
+                <span class="m-val val-cyan" id="val-35-v">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">RIM ω(t)·r</span>
+                <span class="m-val val-amber" id="val-35-wr">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">SLIP |v - ωr|</span>
+                <span class="m-val val-red" id="val-35-slip">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">HEAT E<sub>loss</sub></span>
+                <span class="m-val val-red" id="val-35-eloss">0.00 J</span>
+              </div>
+            </div>
+
+            <div class="telemetry-grid inst-only">
+              <div class="metric">
+                <span class="m-lbl">PG TIMER Δt</span>
+                <span class="m-val" id="inst-35-t">0.0000 s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">v<sub>meas</sub> (PG)</span>
+                <span class="m-val val-cyan" id="inst-35-v">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">ω<sub>meas</sub>·r (IR)</span>
+                <span class="m-val val-amber" id="inst-35-wr">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">|v<sub>m</sub> - ω<sub>m</sub>r|</span>
+                <span class="m-val val-red" id="inst-35-slip">0.0000 m/s</span>
+              </div>
+              <div class="metric">
+                <span class="m-lbl">SLIP CHECK</span>
+                <span class="m-val val-red" id="inst-35-det">STANDBY</span>
+              </div>
+            </div>
+
+            <div class="energy-strip dyn-only">
+              <span class="e-title" id="en-35-title">E<sub>0</sub> = 337.6 J</span>
+              <div class="e-bar">
+                <div class="e-seg seg-trans" id="bar-35-trans" style="width: 0%"></div>
+                <div class="e-seg seg-rot" id="bar-35-rot" style="width: 0%"></div>
+                <div class="e-seg seg-loss" id="bar-35-loss" style="width: 0%"></div>
+              </div>
+              <span class="e-legend" id="en-35-legend">K<sub>tr</sub> 0.0 J · K<sub>rot</sub> 0.0 J · E<sub>loss</sub> 0.0 J</span>
+            </div>
+
+            <div class="sensor-strip inst-only">
+              <span class="s-chip chip-warn" id="chip-35-inc">INC: 35.0°</span>
+              <span class="s-chip" id="chip-35-pg1">PG-1: ARMED</span>
+              <span class="s-chip" id="chip-35-pg2">PG-2: ARMED</span>
+              <span class="s-chip" id="chip-35-ir">IR TACHO: STANDBY</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Playback & Camera Controls -->
+      <footer class="control-bar">
+        <div class="ctrl-group">
+          <button class="pixel-btn btn-primary" id="btn-play" type="button">PAUSE</button>
+          <button class="pixel-btn" id="btn-replay" type="button">REPLAY</button>
+        </div>
+
+        <div class="ctrl-group speed-group" role="group" aria-label="Simulation speed">
+          <span class="ctrl-label">SPEED</span>
+          <button class="pixel-btn speed-btn is-active" data-speed="0.25" type="button">0.25x</button>
+          <button class="pixel-btn speed-btn" data-speed="0.5" type="button">0.5x</button>
+          <button class="pixel-btn speed-btn" data-speed="1" type="button">1x</button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <div class="scrubber-track" id="scrubber-track" title="Click or drag to scrub demo timeline">
+            <div class="scrubber-fill" id="scrubber-fill"></div>
+          </div>
+          <span class="scrubber-time" id="scrubber-time">00.0s / 12.5s</span>
+        </div>
+
+        <div class="ctrl-group scene-group" role="group" aria-label="Scene mode">
+          <button class="pixel-btn scene-btn is-active" id="btn-scene-1" data-scene="dynamics" type="button">
+            SCENE 1: DYNAMICS
+          </button>
+          <button class="pixel-btn scene-btn" id="btn-scene-2" data-scene="instrumentation" type="button">
+            SCENE 2: INSTRUMENTATION
+          </button>
+        </div>
+
+        <div class="ctrl-group">
+          <button class="pixel-btn toggle-btn is-active" id="btn-autocam" type="button">
+            AUTO-CAM: ON
+          </button>
+          <button class="pixel-btn" id="btn-reset-cam" type="button" hidden>RESET VIEW</button>
+        </div>
+      </footer>
+
+      <!-- Loading / Error Status Banner -->
+      <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-card">LOADING EULER-CROMER DATASETS...</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

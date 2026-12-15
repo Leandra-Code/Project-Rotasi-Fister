@@ -52,8 +52,26 @@ Proyek ini memodelkan dinamika translasi dan rotasi drum baja standar 200 L (**I
 │   ├── references.bib            # Daftar pustaka BibTeX terverifikasi (3 sumber)
 │   ├── fister_kiwkiwkiw.pdf      # PDF laporan hasil kompilasi
 │   └── fig1..fig4_*.pdf          # 4 salinan PDF grafik agar siap kompilasi langsung
+├── animation/
+│   ├── drum_simulation_demo.mp4  # Video animasi penjelasan 3D (1080p 60fps)
+│   ├── index.html                # Penampil animasi 3D interaktif (Three.js)
+│   ├── styles.css                # Gaya HUD & layout presentasi 16:9
+│   ├── render_video.mjs          # Skrip ekspor video headless (Playwright + FFmpeg)
+│   └── js/                       # Modul data Euler-Cromer, shader, kamera, & adegan 3D
 └── README.md
 ```
+
+## Animasi Penjelasan
+
+Video animasi penjelasan 3D (1080p 60fps) yang digerakkan langsung oleh data numerik Euler-Cromer (`vel_time_15deg.dat` vs. `vel_time_35deg.dat`) tersedia di [animation/drum_simulation_demo.mp4](animation/drum_simulation_demo.mp4).
+
+Untuk menjalankan versi interaktifnya (dengan kontrol **Play/Pause**, **Replay**, **Slow-Motion**, **Scene 1: Dynamics / Scene 2: Instrumentation**, dan **Auto-Camera**) di browser:
+
+```bash
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Lalu buka `http://127.0.0.1:8080/animation/` di Chrome/Edge.
 
 ## Cara Menjalankan (Reproduksibilitas)
 

@@ -1,0 +1,15 @@
+{
+  "name": "drum-dynamics-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless 1080p 60fps MP4 exporter for the 200 L steel drum Three.js animation",
+  "scripts": {
+    "render": "node render_video.mjs",
+    "render:instrumentation": "node render_video.mjs --scene instrumentation --out drum_instrumentation_demo.mp4"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright-core": "^1.51.0"
+  }
+}
